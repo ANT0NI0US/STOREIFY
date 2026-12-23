@@ -8,6 +8,7 @@ import {
   ReactNode,
   ReactElement,
 } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { FaTimes } from "react-icons/fa";
 import { useOutsideClick } from "@/hooks/useOutsideClick";
 
@@ -80,29 +81,45 @@ function Window({ children, name }: WindowProps) {
     };
   }, [name, openName, close]);
 
-  if (name !== openName) return null;
-
   return createPortal(
-    <div>
-      <div className="fixed top-0 left-0 z-999999 h-full w-full bg-black/50 backdrop-blur-[9px] dark:bg-black/20" />
+    <AnimatePresence>
+      {name === openName && (
+        <>
+          <motion.div
+            key="overlay"
+            className="fixed top-0 left-0 z-999999 h-full w-full bg-black/50 backdrop-blur-[9px] dark:bg-black/20"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+          />
 
-      <div className="fixed top-0 left-0 z-10000000 h-full w-full">
-        <div
-          className="bg-accent-light-color dark:bg-accent-dark-color fixed top-[50%] left-[50%] z-50 max-h-[80vh] w-[90%] translate-x-[-50%] translate-y-[-50%] rounded-lg shadow-md md:w-[750px]"
-          ref={ref}
-        >
-          <button
-            aria-label="Close Modal"
-            title="Close"
-            onClick={close}
-            className="absolute top-[10px] right-[10px]"
+          <motion.div
+            key="modal"
+            className="fixed top-0 left-0 z-10000000 h-full w-full"
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 0.3 }}
           >
-            <FaTimes />
-          </button>
-          <div>{cloneElement(children, { onCloseModal: close })}</div>
-        </div>
-      </div>
-    </div>,
+            <div
+              className="bg-accent-light-color dark:bg-accent-dark-color fixed top-[50%] left-[50%] z-50 max-h-[80vh] w-[90%] translate-x-[-50%] translate-y-[-50%] rounded-lg shadow-md md:w-[750px]"
+              ref={ref}
+            >
+              <button
+                aria-label="Close Modal"
+                title="Close"
+                onClick={close}
+                className="absolute top-[10px] right-[10px]"
+              >
+                <FaTimes />
+              </button>
+              <div>{cloneElement(children, { onCloseModal: close })}</div>
+            </div>
+          </motion.div>
+        </>
+      )}
+    </AnimatePresence>,
     document.body,
   );
 }

@@ -95,15 +95,29 @@ export default function Button(props: ButtonOrLinkProps) {
       {...resetProps}
       {...motionProps}
     >
-      {loading ? (
-        <div className="flexCenter gap-1">
-          <div className="bg-secondary-light-color dark:bg-secondary-dark-color h-3 w-3 animate-bounce rounded-full [animation-delay:-0.3s]" />
-          <div className="bg-secondary-light-color dark:bg-secondary-dark-color h-3 w-3 animate-bounce rounded-full [animation-delay:-0.15s]" />
-          <div className="bg-secondary-light-color dark:bg-secondary-dark-color h-3 w-3 animate-bounce rounded-full" />
-        </div>
-      ) : (
-        children
-      )}
+      {loading ? <Loading /> : children}
     </motion.button>
+  );
+}
+
+function Loading() {
+  const boxes = Array.from({ length: 3 });
+  return (
+    <div className="flexCenter gap-1">
+      {boxes.map((_, index) => (
+        <motion.div
+          key={index}
+          animate={{ y: [3, 0, -3] }}
+          transition={{
+            duration: 0.6,
+            delay: index * 0.2,
+            repeat: Infinity,
+            repeatType: "reverse",
+            ease: "easeInOut",
+          }}
+          className="bg-secondary-light-color dark:bg-secondary-dark-color size-3 rounded-full"
+        />
+      ))}
+    </div>
   );
 }

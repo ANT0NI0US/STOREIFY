@@ -1,109 +1,88 @@
-# **STOREIFY** [Demo](https://storeify-website.netlify.app/)
+# STOREIFY
 
-E-commerce platform that delivers an engaging and seamless shopping experience with a beautifully designed interface.
+An e-commerce furniture storefront: home page built around Framer Motion animations and a product carousel, a shop page with advanced filters (category, price, search), product details, cart, checkout, favorites, and order history. Paired with a companion [Admin Dashboard](https://github.com/ANT0NI0US/STOREIFY-Admin-Dashboard) that manages the same Firebase/Redux data.
 
-## 📦 **Installation**
+**Live:** https://storeify-website.vercel.app/
 
-1- Clone the Repository:
-
-```bash
-git clone https://github.com/ANT0NI0US/.git
-cd ANT0NI0US-STOREIFY
-```
-
-2- Install Dependencies:
+## Installation
 
 ```bash
+git clone https://github.com/ANT0NI0US/STOREIFY.git
+cd STOREIFY
 npm install
 ```
 
-3- Configure Firebase: Update the `firebase.config.ts` file with your Firebase project credentials.
-
-4- Start the Development Server:
+Configure Firebase: add your own project credentials to `.env` (see `firebase.config.ts` for the expected keys).
 
 ```bash
-npm run dev
+npm run dev     # start the dev server
+npm run build   # build for production
 ```
 
-5- Build for Production:
+## Usage
 
-```bash
-npm run build
-```
+- **Home** — Browse featured products, offers, and new arrivals.
+- **Shop** — Explore and filter products by category, price, and search; view detailed product descriptions.
+- **Cart** — Manage selected items, adjust quantities, and proceed to checkout.
+- **Favorites** — Save and organize favorite products for easy access.
+- **Orders** — Track purchase history and view order details.
+- **About** — Storeify's mission, vision, and services (shipping, payments, support, returns).
+- **Contact** — Send real inquiries through an EmailJS-powered contact form.
 
-## 📄 **Usage**
-
-- Home Page: Browse featured products, offers, and new arrivals.
-- Shop: Explore and filter products by category, and view detailed product descriptions.
-- Cart: Manage selected items, adjust quantities, and proceed to checkout.
-- Favorites: Save and organize your favorite products for easy access.
-- Orders: Track your purchase history and view order details.
-- About: Learn about Storeify’s mission, vision, and services such as fast shipping, secure payments, exceptional customer support, and hassle-free returns.
-- Contact: Reach out for inquiries or feedback through an integrated email form.
-
-## 🚀 **Features**
+## Features
 
 - Browse products with filters and categories.
 - Add items to the cart with custom quantities.
 - Mark favorite products and manage a wishlist.
-- Proceed to checkout.
+- Full checkout flow with validated forms.
 - View order details and status updates.
-- Interactive user authentication (Sign Up, Login, Logout).
-- Responsive design optimized for all devices.
-- Dark mode toggle for a customizable user experience.
-- Reusable components for buttons, modals, and forms.
+- Email/password authentication (Sign Up, Login, Logout) via Firebase.
+- Responsive design, dark mode toggle.
+- Global state management with Redux Toolkit.
 - Dynamic navigation with protected routes.
-- Global state management using Redux.
 
-## 🛠️ **Technologies Used**
+## Stack
 
-- [React](https://reactjs.org/): For building the user interface.
-- [TypeScript](https://www.typescriptlang.org/): Ensuring type safety and scalability.
-- [Tailwind CSS](https://tailwindcss.com/): For fast and responsive styling.
-- [Redux](https://redux.js.org/): Managing the global state of the application.
-- [Firebase](https://firebase.google.com/): Authentication and data storage.
-- [HTML5](https://developer.mozilla.org/en-US/docs/Web/Guide/HTML/HTML5): The latest version of HTML, providing new elements and APIs for modern web development, enhancing structure, multimedia handling, and mobile performance.
-- [React-icons](https://react-icons.github.io/react-icons/): For beautiful icons.
-- [React-router-dom](https://reactrouter.com/): Navigation and routing.
-- [React-hook-form](https://react-hook-form.com/): Simplified form handling.
-- [React-multi-carousel](https://www.npmjs.com/package/react-multi-carousel): Elegant product carousels.
-- [EmailJS](https://www.emailjs.com/): For integrating the contact form.
-- [React-hot-toast](https://react-hot-toast.com/docs): Interactive toast notifications.
+- [React](https://reactjs.org/) + [TypeScript](https://www.typescriptlang.org/), [Vite](https://vitejs.dev/)
+- [Tailwind CSS](https://tailwindcss.com/) v4
+- [Redux Toolkit](https://redux.js.org/) for global state
+- [Firebase](https://firebase.google.com/) for auth and data
+- [Framer Motion](https://www.framer.com/motion/) for animation
+- [React Hook Form](https://react-hook-form.com/) + [react-select](https://react-select.com/) for forms
+- [react-multi-carousel](https://www.npmjs.com/package/react-multi-carousel) for the product carousel
+- [EmailJS](https://www.emailjs.com/) for the contact form
+- [react-hot-toast](https://react-hot-toast.com/docs) for notifications
 
-## 📷 **Gallery**
+## Project Structure
 
-![Home](https://i.ibb.co/nQz14y2/Storeify.webp")
+```
+src/
+  pages/            # Route-level pages
+  components/       # Feature components (home, shop, cart, checkout, favorites, orders, about, contact, auth)
+  layout/           # Navbar and footer
+  store/            # Redux store, slices, and RTK Query services
+  navigation/       # Routing and protected routes
+  providers/        # Context providers
+```
 
-![Shop](https://i.ibb.co/G0T6xtx/Shop.png")
+## Gallery
 
-![Orders](https://i.ibb.co/wgz7v8J/Orders.png")
+![Home](https://i.ibb.co/nQz14y2/Storeify.webp)
 
-![About](https://i.ibb.co/WKtXwMM/About.png")
+![Shop](https://i.ibb.co/G0T6xtx/Shop.png)
 
-![Contact](https://i.ibb.co/gdjXkvc/Contact.png")
+![Orders](https://i.ibb.co/wgz7v8J/Orders.png)
 
-![Cart](https://i.ibb.co/HNNRJRF/Cart.png")
+![About](https://i.ibb.co/WKtXwMM/About.png)
 
-![Favourites](https://i.ibb.co/tcNwHvz/Favourites.png")
+![Contact](https://i.ibb.co/gdjXkvc/Contact.png)
 
-![Check-out](https://i.ibb.co/HNyGSTN/Check-out.png")
+![Cart](https://i.ibb.co/HNNRJRF/Cart.png)
 
-## 🤝 **Contributing**
+![Favourites](https://i.ibb.co/tcNwHvz/Favourites.png)
 
-Contributions are welcome! Please follow these steps:
+![Check-out](https://i.ibb.co/HNyGSTN/Check-out.png)
 
-1- Fork the repository.
+## Author
 
-2- Create a feature branch: `git checkout -b feature-name`.
-
-3- Commit your changes: `git commit -m 'Add new feature'`.
-
-4- Push to the branch: `git push origin feature-name`.
-
-5- Open a Pull Request.
-
-## 👤 **Author**
-
-Project Title was created by [Antonious Nasr Kamel](https://github.com/ANT0NI0US) - [Linkedin](https://www.linkedin.com/in/antonious-nasr/) - [Portfolio](https://antonious-portfolio.netlify.app/).
-
-Contact me via [email](mailto:antoniousnasr3@gmail.com) for any inquiries.
+Built by [Antonious Nasr Kamel](https://github.com/ANT0NI0US) — [LinkedIn](https://www.linkedin.com/in/antonious-nasr/) — [Portfolio](https://antonious-nasr-kamel-portfolio.vercel.app/).
